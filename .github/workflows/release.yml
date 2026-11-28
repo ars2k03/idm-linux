@@ -48,9 +48,10 @@ jobs:
             src-tauri/target/
           key: ${{ runner.os }}-release-cargo-${{ hashFiles('src-tauri/Cargo.lock') }}
 
-      - name: Install dependencies and build Linux bundles
+      - name: Install dependencies, test, and build Linux bundles
         run: |
           npm ci
+          cargo test --manifest-path src-tauri/Cargo.toml
           npm run tauri build
 
       - name: Publish GitHub Release
