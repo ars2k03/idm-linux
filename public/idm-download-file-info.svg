@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="586" height="282" viewBox="0 0 586 282" font-family="Tahoma, Segoe UI, sans-serif">
+  <!-- Download File Info — IDM 6.42 -->
+  <rect width="586" height="282" fill="#f0f0f0" stroke="#707070" stroke-width="1"/>
+  <rect x="1" y="1" width="584" height="28" fill="#ffffff"/>
+  <g transform="translate(8,6)">
+    <circle cx="8" cy="8" r="7" fill="none" stroke="#2e8b57" stroke-width="1.3"/>
+    <path d="M12 3 L16 8 L12 8 Z" fill="#1e90ff"/>
+  </g>
+  <text x="30" y="19" font-size="12" fill="#000">Download File Info</text>
+  <g stroke="#555" stroke-width="1.2" fill="none" transform="translate(558,8)">
+    <line x1="0" y1="0" x2="10" y2="10"/><line x1="10" y1="0" x2="0" y2="10"/>
+  </g>
+
+  <rect x="3" y="30" width="580" height="248" fill="#f0f0f0"/>
+
+  <!-- URL -->
+  <text x="88" y="52" text-anchor="end" font-size="11" fill="#000">URL</text>
+  <rect x="99" y="38" width="366" height="23" fill="#ffffff" stroke="#7a7a7a"/>
+  <text x="105" y="53" font-size="11" fill="#333">https://example.com/files/setup.zip</text>
+
+  <!-- Category -->
+  <text x="88" y="82" text-anchor="end" font-size="11" fill="#000">Category</text>
+  <rect x="99" y="68" width="174" height="21" fill="#ffffff" stroke="#7a7a7a"/>
+  <rect x="103" y="71" width="12" height="14" fill="none" stroke="#888" stroke-width="1"/>
+  <text x="120" y="82" font-size="11" fill="#000">Compressed</text>
+  <path d="M255 76 L259 81 L263 76" fill="none" stroke="#333" stroke-width="1.2"/>
+  <rect x="279" y="68" width="22" height="21" fill="#e1e1e1" stroke="#adadad"/>
+  <text x="290" y="82" text-anchor="middle" font-size="14" fill="#000">+</text>
+
+  <!-- Save As -->
+  <text x="88" y="112" text-anchor="end" font-size="11" fill="#000">Save As</text>
+  <rect x="99" y="98" width="335" height="21" fill="#ffffff" stroke="#7a7a7a"/>
+  <text x="105" y="112" font-size="11" fill="#333">C:\Users\Downloads\Compressed\setup.zip</text>
+  <path d="M416 106 L420 111 L424 106" fill="none" stroke="#333" stroke-width="1.2"/>
+  <rect x="442" y="98" width="22" height="21" fill="#e1e1e1" stroke="#adadad"/>
+  <text x="453" y="112" text-anchor="middle" font-size="11" fill="#000">...</text>
+
+  <!-- Remember path group -->
+  <rect x="99" y="132" width="366" height="45" fill="none" stroke="#d0d0d0"/>
+  <rect x="107" y="126" width="280" height="12" fill="#f0f0f0"/>
+  <rect x="110" y="128" width="12" height="12" fill="#fff" stroke="#7a7a7a"/>
+  <text x="128" y="138" font-size="11" fill="#000">Remember this path for "Compressed" category</text>
+  <rect x="107" y="148" width="348" height="23" fill="#e8e8e8" stroke="#c0c0c0"/>
+  <text x="113" y="163" font-size="11" fill="#666">C:\Users\Downloads\Compressed\</text>
+
+  <!-- Description -->
+  <text x="88" y="200" text-anchor="end" font-size="11" fill="#000">Description</text>
+  <rect x="99" y="186" width="366" height="23" fill="#ffffff" stroke="#7a7a7a"/>
+
+  <!-- Server -->
+  <text x="88" y="230" text-anchor="end" font-size="11" fill="#000">Server</text>
+  <text x="99" y="230" font-size="11" fill="#333">United States · 42 ms</text>
+  <text x="280" y="230" font-size="11" fill="#333">Size: 48.2 MB</text>
+
+  <!-- Buttons -->
+  <rect x="100" y="244" width="109" height="21" fill="#e1e1e1" stroke="#adadad" rx="1"/>
+  <text x="154" y="258" text-anchor="middle" font-size="11" fill="#000">Download Later</text>
+  <rect x="228" y="244" width="109" height="21" fill="#e1e1e1" stroke="#0078d7" stroke-width="2" rx="1"/>
+  <text x="282" y="258" text-anchor="middle" font-size="11" fill="#000">Start Download</text>
+  <rect x="355" y="244" width="79" height="21" fill="#e1e1e1" stroke="#adadad" rx="1"/>
+  <text x="394" y="258" text-anchor="middle" font-size="11" fill="#000">Cancel</text>
+</svg>

@@ -1,0 +1,41 @@
+stages:
+  - build
+  - test
+
+variables:
+  CARGO_HOME: "${CI_PROJECT_DIR}/.cargo"
+
+cache:
+  key: "${CI_COMMIT_REF_SLUG}"
+  paths:
+    - node_modules/
+    - .cargo/
+    - src-tauri/target/
+
+frontend_build:
+  stage: build
+  image: node:22-bookworm
+  script:
+    - npm ci
+    - npm run build
+  artifacts:
+    paths:
+      - dist/
+    expire_in: 1 day
+
+rust_test:
+  stage: test
+  image: rust:latest
+  needs:
+    - frontend_build
+  before_script:
+    - apt-get update
+    - apt-get install -y --no-install-recommends
+        libwebkit2gtk-4.1-dev
+        libayatana-appindicator3-dev
+        librsvg2-dev
+        patchelf
+        libssl-dev
+        pkg-config
+  script:
+    - cargo test --manifest-path src-tauri/Cargo.toml

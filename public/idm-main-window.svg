@@ -1,0 +1,271 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="580" viewBox="0 0 960 580" font-family="Tahoma, Segoe UI, sans-serif">
+  <defs>
+    <linearGradient id="tb" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#fafafa"/>
+      <stop offset="100%" stop-color="#f0f0f0"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f0f0f0"/>
+    </linearGradient>
+    <linearGradient id="titlebar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#f0f0f0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Window chrome -->
+  <rect width="960" height="580" fill="#ffffff" stroke="#707070" stroke-width="1"/>
+  <rect x="1" y="1" width="958" height="30" fill="url(#titlebar)"/>
+  <!-- App icon (globe + arrow) -->
+  <g transform="translate(10,6)">
+    <circle cx="9" cy="9" r="8" fill="none" stroke="#2e8b57" stroke-width="1.5"/>
+    <ellipse cx="9" cy="9" rx="3.5" ry="8" fill="none" stroke="#2e8b57" stroke-width="1"/>
+    <line x1="1" y1="9" x2="17" y2="9" stroke="#2e8b57" stroke-width="1"/>
+    <path d="M14 3 L18 9 L14 9 Z" fill="#1e90ff"/>
+  </g>
+  <text x="34" y="20" font-size="12" fill="#000">Internet Download Manager 6.42</text>
+  <!-- Caption buttons -->
+  <g fill="none" stroke="#555" stroke-width="1.2">
+    <line x1="880" y1="15" x2="894" y2="15"/>
+    <rect x="908" y="9" width="10" height="10"/>
+    <g transform="translate(932,9)">
+      <line x1="0" y1="0" x2="10" y2="10"/><line x1="10" y1="0" x2="0" y2="10"/>
+    </g>
+  </g>
+
+  <!-- Menu bar -->
+  <rect x="1" y="31" width="958" height="20" fill="#f3f3f3"/>
+  <line x1="1" y1="50" x2="959" y2="50" stroke="#f0f0f0"/>
+  <text x="12" y="45" font-size="11" fill="#000">Tasks</text>
+  <text x="58" y="45" font-size="11" fill="#000">File</text>
+  <text x="90" y="45" font-size="11" fill="#000">Downloads</text>
+  <text x="164" y="45" font-size="11" fill="#000">View</text>
+  <text x="204" y="45" font-size="11" fill="#000">Help</text>
+  <text x="244" y="45" font-size="11" fill="#000">Registration</text>
+
+  <!-- Toolbar band -->
+  <rect x="1" y="51" width="958" height="70" fill="url(#tb)"/>
+  <line x1="1" y1="51" x2="959" y2="51" stroke="#d0d0d0"/>
+  <line x1="1" y1="52" x2="959" y2="52" stroke="#ffffff"/>
+  <line x1="1" y1="120" x2="959" y2="120" stroke="#c8c8c8"/>
+
+  <!-- Toolbar buttons: Neon style (IDM 6.42) -->
+  <!-- Add URL -->
+  <g transform="translate(8,54)" opacity="1">
+    <circle cx="30" cy="22" r="14" fill="none" stroke="#22aa44" stroke-width="2"/>
+    <line x1="30" y1="14" x2="30" y2="30" stroke="#22aa44" stroke-width="2.5"/>
+    <line x1="22" y1="22" x2="38" y2="22" stroke="#22aa44" stroke-width="2.5"/>
+    <text x="30" y="52" text-anchor="middle" font-size="10" fill="#222">Add URL</text>
+  </g>
+  <!-- Resume (disabled) -->
+  <g transform="translate(74,54)" opacity="0.4">
+    <circle cx="30" cy="22" r="14" fill="none" stroke="#666" stroke-width="2"/>
+    <path d="M24 14 L24 30 L38 22 Z" fill="#666"/>
+    <text x="30" y="52" text-anchor="middle" font-size="10" fill="#666">Resume</text>
+  </g>
+  <!-- Stop (disabled) -->
+  <g transform="translate(140,54)" opacity="0.4">
+    <circle cx="30" cy="22" r="14" fill="none" stroke="#666" stroke-width="2"/>
+    <rect x="23" y="15" width="14" height="14" rx="1" fill="#666"/>
+    <text x="30" y="52" text-anchor="middle" font-size="10" fill="#666">Stop</text>
+  </g>
+  <!-- Stop All (disabled) -->
+  <g transform="translate(206,54)" opacity="0.4">
+    <circle cx="30" cy="22" r="14" fill="none" stroke="#888" stroke-width="1.5"/>
+    <path d="M22 18 Q30 10 38 18 L36 28 Q30 34 24 28 Z" fill="none" stroke="#888" stroke-width="1.5"/>
+    <text x="30" y="52" text-anchor="middle" font-size="10" fill="#666">Stop All</text>
+  </g>
+  <!-- Delete (disabled) -->
+  <g transform="translate(272,54)" opacity="0.4">
+    <path d="M22 16 h16 l-1.5 20 h-13 Z" fill="none" stroke="#c44" stroke-width="1.5"/>
+    <line x1="20" y1="16" x2="40" y2="16" stroke="#c44" stroke-width="1.5"/>
+    <rect x="26" y="12" width="8" height="4" fill="none" stroke="#c44" stroke-width="1.2"/>
+    <text x="30" y="52" text-anchor="middle" font-size="10" fill="#666">Delete</text>
+  </g>
+  <!-- Delete Completed -->
+  <g transform="translate(338,54)">
+    <path d="M22 16 h16 l-1.5 20 h-13 Z" fill="none" stroke="#e070a0" stroke-width="1.5"/>
+    <line x1="20" y1="16" x2="40" y2="16" stroke="#e070a0" stroke-width="1.5"/>
+    <path d="M25 24 L29 28 L36 20" fill="none" stroke="#e070a0" stroke-width="2"/>
+    <text x="30" y="46" text-anchor="middle" font-size="9" fill="#222">Delete</text>
+    <text x="30" y="56" text-anchor="middle" font-size="9" fill="#222">Completed</text>
+  </g>
+  <!-- Options -->
+  <g transform="translate(410,54)">
+    <circle cx="30" cy="22" r="8" fill="none" stroke="#8b5cf6" stroke-width="2"/>
+    <g stroke="#8b5cf6" stroke-width="2" stroke-linecap="round">
+      <line x1="30" y1="10" x2="30" y2="14"/><line x1="30" y1="30" x2="30" y2="34"/>
+      <line x1="18" y1="22" x2="22" y2="22"/><line x1="38" y1="22" x2="42" y2="22"/>
+      <line x1="21.5" y1="13.5" x2="24.3" y2="16.3"/><line x1="35.7" y1="27.7" x2="38.5" y2="30.5"/>
+      <line x1="38.5" y1="13.5" x2="35.7" y2="16.3"/><line x1="24.3" y1="27.7" x2="21.5" y2="30.5"/>
+    </g>
+    <text x="30" y="52" text-anchor="middle" font-size="10" fill="#222">Options</text>
+  </g>
+  <!-- Scheduler -->
+  <g transform="translate(476,54)">
+    <circle cx="30" cy="24" r="12" fill="none" stroke="#e91e8c" stroke-width="2"/>
+    <circle cx="30" cy="24" r="1.5" fill="#e91e8c"/>
+    <line x1="30" y1="24" x2="30" y2="16" stroke="#e91e8c" stroke-width="1.5"/>
+    <line x1="30" y1="24" x2="36" y2="27" stroke="#e91e8c" stroke-width="1.5"/>
+    <path d="M24 10 Q30 6 36 10" fill="none" stroke="#e91e8c" stroke-width="1.5"/>
+    <text x="30" y="52" text-anchor="middle" font-size="10" fill="#222">Scheduler</text>
+  </g>
+  <!-- Start Queue -->
+  <g transform="translate(542,54)">
+    <rect x="18" y="12" width="16" height="20" rx="1" fill="none" stroke="#3b82f6" stroke-width="1.5"/>
+    <rect x="22" y="16" width="16" height="20" rx="1" fill="#fff" stroke="#3b82f6" stroke-width="1.5"/>
+    <path d="M26 22 L26 30 L34 26 Z" fill="#3b82f6"/>
+    <text x="30" y="46" text-anchor="middle" font-size="9" fill="#222">Start</text>
+    <text x="30" y="56" text-anchor="middle" font-size="9" fill="#222">Queue</text>
+  </g>
+  <!-- Stop Queue -->
+  <g transform="translate(608,54)">
+    <rect x="18" y="12" width="16" height="20" rx="1" fill="none" stroke="#ef4444" stroke-width="1.5"/>
+    <rect x="22" y="16" width="16" height="20" rx="1" fill="#fff" stroke="#ef4444" stroke-width="1.5"/>
+    <rect x="26" y="22" width="8" height="8" fill="#ef4444"/>
+    <text x="30" y="46" text-anchor="middle" font-size="9" fill="#222">Stop</text>
+    <text x="30" y="56" text-anchor="middle" font-size="9" fill="#222">Queue</text>
+  </g>
+  <!-- Grabber -->
+  <g transform="translate(674,54)">
+    <circle cx="34" cy="18" r="8" fill="none" stroke="#0ea5e9" stroke-width="1.5"/>
+    <ellipse cx="34" cy="18" rx="3" ry="8" fill="none" stroke="#0ea5e9" stroke-width="1"/>
+    <path d="M18 28 Q24 18 30 26 L28 34 Q22 36 18 32 Z" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
+    <circle cx="22" cy="20" r="3" fill="none" stroke="#f59e0b" stroke-width="1.2"/>
+    <text x="30" y="52" text-anchor="middle" font-size="10" fill="#222">Grabber</text>
+  </g>
+  <!-- Tell a Friend -->
+  <g transform="translate(740,54)">
+    <path d="M22 28 C22 18 38 18 38 28 L34 28 L30 34 L26 28 Z" fill="none" stroke="#22c55e" stroke-width="1.8"/>
+    <circle cx="30" cy="16" r="5" fill="none" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="30" y="46" text-anchor="middle" font-size="9" fill="#222">Tell a</text>
+    <text x="30" y="56" text-anchor="middle" font-size="9" fill="#222">Friend</text>
+  </g>
+
+  <!-- Categories pane -->
+  <rect x="6" y="126" width="168" height="420" fill="#ffffff" stroke="#a0a0a0" stroke-width="1"/>
+  <rect x="7" y="127" width="166" height="18" fill="#f8f8f8"/>
+  <text x="14" y="140" font-size="11" fill="#000">Categories</text>
+  <g stroke="#666" stroke-width="1">
+    <line x1="158" y1="132" x2="166" y2="140"/><line x1="166" y1="132" x2="158" y2="140"/>
+  </g>
+  <line x1="7" y1="145" x2="173" y2="145" stroke="#a0a0a0"/>
+
+  <!-- Tree rows -->
+  <rect x="8" y="148" width="164" height="18" fill="#cce8ff"/>
+  <!-- All Downloads -->
+  <g transform="translate(12,150)">
+    <path d="M2 4 L2 14 L6 14 L6 8 L10 8 L10 4 Z" fill="none" stroke="#666" stroke-width="1"/>
+    <path d="M14 4 h10 l2 2 v10 h-12 Z" fill="#f5d76e" stroke="#c9a227" stroke-width="0.8"/>
+    <path d="M14 4 h6 v2 h-8 Z" fill="#e8c547"/>
+  </g>
+  <text x="40" y="162" font-size="11" fill="#000">All Downloads</text>
+
+  <!-- children -->
+  <g font-size="11" fill="#000">
+    <g transform="translate(28,170)">
+      <rect x="0" y="2" width="12" height="10" rx="1" fill="none" stroke="#888" stroke-width="1"/>
+      <path d="M2 5 h8 M2 8 h6" stroke="#888" stroke-width="0.8"/>
+      <text x="18" y="12">Compressed</text>
+    </g>
+    <g transform="translate(28,188)">
+      <rect x="1" y="1" width="10" height="12" fill="#fff" stroke="#4a90d9" stroke-width="1"/>
+      <line x1="3" y1="5" x2="9" y2="5" stroke="#4a90d9" stroke-width="0.8"/>
+      <line x1="3" y1="8" x2="8" y2="8" stroke="#4a90d9" stroke-width="0.8"/>
+      <text x="18" y="12">Documents</text>
+    </g>
+    <g transform="translate(28,206)">
+      <circle cx="6" cy="7" r="5" fill="none" stroke="#7c3aed" stroke-width="1.2"/>
+      <path d="M5 5 L5 10 L9 7.5 Z" fill="#7c3aed"/>
+      <text x="18" y="12">Music</text>
+    </g>
+    <g transform="translate(28,224)">
+      <rect x="0" y="2" width="12" height="10" rx="1" fill="none" stroke="#2563eb" stroke-width="1"/>
+      <rect x="2" y="4" width="8" height="5" fill="#dbeafe"/>
+      <text x="18" y="12">Programs</text>
+    </g>
+    <g transform="translate(28,242)">
+      <rect x="0" y="2" width="12" height="10" fill="none" stroke="#dc2626" stroke-width="1"/>
+      <path d="M2 4 h8 M2 7 h8 M2 10 h8" stroke="#dc2626" stroke-width="0.7"/>
+      <text x="18" y="12">Video</text>
+    </g>
+  </g>
+
+  <g font-size="11" fill="#000">
+    <g transform="translate(12,268)">
+      <path d="M0 2 h10 l2 2 v10 h-12 Z" fill="#f5d76e" stroke="#c9a227" stroke-width="0.8"/>
+      <circle cx="14" cy="12" r="4" fill="#fff" stroke="#f59e0b" stroke-width="1"/>
+      <text x="22" y="12">Unfinished</text>
+    </g>
+    <g transform="translate(12,286)">
+      <path d="M0 2 h10 l2 2 v10 h-12 Z" fill="#f5d76e" stroke="#c9a227" stroke-width="0.8"/>
+      <path d="M10 8 L12 10 L16 6" fill="none" stroke="#22c55e" stroke-width="1.5"/>
+      <text x="22" y="12">Finished</text>
+    </g>
+    <g transform="translate(12,304)">
+      <circle cx="6" cy="8" r="6" fill="none" stroke="#0ea5e9" stroke-width="1.2"/>
+      <ellipse cx="6" cy="8" rx="2.5" ry="6" fill="none" stroke="#0ea5e9" stroke-width="0.8"/>
+      <text x="18" y="12">Grabber projects</text>
+    </g>
+    <g transform="translate(12,322)">
+      <path d="M0 2 h10 l2 2 v10 h-12 Z" fill="#f5d76e" stroke="#c9a227" stroke-width="0.8"/>
+      <rect x="10" y="6" width="8" height="10" fill="#fff" stroke="#eab308" stroke-width="0.8"/>
+      <text x="22" y="12">Queues</text>
+    </g>
+  </g>
+
+  <!-- Download list -->
+  <rect x="178" y="126" width="776" height="420" fill="#ffffff" stroke="#a0a0a0" stroke-width="1"/>
+  <!-- Column headers -->
+  <rect x="179" y="127" width="774" height="22" fill="url(#hdr)"/>
+  <line x1="179" y1="149" x2="953" y2="149" stroke="#a0a0a0"/>
+  <g font-size="11" fill="#000">
+    <text x="186" y="142">▼ File Name</text>
+    <text x="380" y="142">Q</text>
+    <text x="410" y="142">Size</text>
+    <text x="490" y="142">Status</text>
+    <text x="590" y="142">Time left</text>
+    <text x="680" y="142">Transfer rate</text>
+    <text x="790" y="142">Last Try Date</text>
+    <text x="900" y="142">Description</text>
+  </g>
+  <!-- Column separators -->
+  <g stroke="#d0d0d0" stroke-width="1">
+    <line x1="375" y1="127" x2="375" y2="546"/>
+    <line x1="400" y1="127" x2="400" y2="546"/>
+    <line x1="480" y1="127" x2="480" y2="546"/>
+    <line x1="580" y1="127" x2="580" y2="546"/>
+    <line x1="670" y1="127" x2="670" y2="546"/>
+    <line x1="780" y1="127" x2="780" y2="546"/>
+    <line x1="890" y1="127" x2="890" y2="546"/>
+  </g>
+  <!-- Grid rows -->
+  <g stroke="#ececec" stroke-width="1">
+    <line x1="179" y1="171" x2="953" y2="171"/>
+    <line x1="179" y1="193" x2="953" y2="193"/>
+    <line x1="179" y1="215" x2="953" y2="215"/>
+    <line x1="179" y1="237" x2="953" y2="237"/>
+    <line x1="179" y1="259" x2="953" y2="259"/>
+    <line x1="179" y1="281" x2="953" y2="281"/>
+    <line x1="179" y1="303" x2="953" y2="303"/>
+    <line x1="179" y1="325" x2="953" y2="325"/>
+    <line x1="179" y1="347" x2="953" y2="347"/>
+    <line x1="179" y1="369" x2="953" y2="369"/>
+    <line x1="179" y1="391" x2="953" y2="391"/>
+    <line x1="179" y1="413" x2="953" y2="413"/>
+    <line x1="179" y1="435" x2="953" y2="435"/>
+    <line x1="179" y1="457" x2="953" y2="457"/>
+    <line x1="179" y1="479" x2="953" y2="479"/>
+    <line x1="179" y1="501" x2="953" y2="501"/>
+    <line x1="179" y1="523" x2="953" y2="523"/>
+  </g>
+
+  <!-- Status bar -->
+  <rect x="1" y="550" width="958" height="29" fill="#f0f0f0" stroke="#a0a0a0"/>
+  <text x="10" y="568" font-size="11" fill="#333">0 downloads · 0 selected</text>
+  <line x1="200" y1="554" x2="200" y2="574" stroke="#c0c0c0"/>
+  <text x="210" y="568" font-size="11" fill="#333">Total: 0 B</text>
+  <line x1="320" y1="554" x2="320" y2="574" stroke="#c0c0c0"/>
+  <text x="330" y="568" font-size="11" fill="#333">Speed: 0 KB/s</text>
+</svg>

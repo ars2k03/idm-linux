@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="471" height="254" viewBox="0 0 471 254" font-family="Tahoma, Segoe UI, sans-serif">
+  <!-- Download complete — IDM 6.42 client 455×215 -->
+  <rect width="471" height="254" fill="#f0f0f0" stroke="#707070" stroke-width="1"/>
+  <rect x="1" y="1" width="469" height="28" fill="#ffffff"/>
+  <g transform="translate(8,6)">
+    <circle cx="8" cy="8" r="7" fill="none" stroke="#2e8b57" stroke-width="1.3"/>
+    <path d="M12 3 L16 8 L12 8 Z" fill="#1e90ff"/>
+  </g>
+  <text x="30" y="19" font-size="12" fill="#000">Download complete</text>
+  <g stroke="#555" stroke-width="1.2" fill="none" transform="translate(443,8)">
+    <line x1="0" y1="0" x2="10" y2="10"/><line x1="10" y1="0" x2="0" y2="10"/>
+  </g>
+
+  <rect x="3" y="30" width="465" height="220" fill="#f0f0f0"/>
+
+  <!-- Success icon -->
+  <circle cx="40" cy="70" r="18" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+  <path d="M30 70 L37 77 L52 60" fill="none" stroke="#22c55e" stroke-width="2.5"/>
+
+  <text x="70" y="58" font-size="13" font-weight="bold" fill="#000">Download complete</text>
+  <text x="70" y="78" font-size="11" fill="#333">setup.zip  ·  48.2 MB</text>
+
+  <text x="16" y="112" font-size="11" fill="#000">URL:</text>
+  <text x="70" y="112" font-size="11" fill="#333">https://example.com/files/setup.zip</text>
+
+  <text x="16" y="134" font-size="11" fill="#000">Saved to:</text>
+  <text x="70" y="134" font-size="11" fill="#333">C:\Users\Downloads\Compressed\setup.zip</text>
+
+  <!-- Buttons -->
+  <rect x="16" y="160" width="70" height="23" fill="#e1e1e1" stroke="#adadad" rx="1"/>
+  <text x="51" y="175" text-anchor="middle" font-size="11" fill="#000">Open</text>
+  <rect x="96" y="160" width="90" height="23" fill="#e1e1e1" stroke="#adadad" rx="1"/>
+  <text x="141" y="175" text-anchor="middle" font-size="11" fill="#000">Open with...</text>
+  <rect x="196" y="160" width="100" height="23" fill="#e1e1e1" stroke="#adadad" rx="1"/>
+  <text x="246" y="175" text-anchor="middle" font-size="11" fill="#000">Open folder</text>
+  <rect x="370" y="160" width="70" height="23" fill="#e1e1e1" stroke="#0078d7" stroke-width="2" rx="1"/>
+  <text x="405" y="175" text-anchor="middle" font-size="11" fill="#000">Close</text>
+
+  <!-- Don't show again -->
+  <rect x="16" y="200" width="12" height="12" fill="#fff" stroke="#7a7a7a"/>
+  <text x="34" y="210" font-size="11" fill="#000">Don't show this dialog again</text>
+
+  <!-- Drag handle (IDM style bottom-right file grip) -->
+  <rect x="420" y="198" width="28" height="32" fill="#ffffff" stroke="#a0a0a0" rx="2"/>
+  <rect x="425" y="203" width="18" height="22" fill="none" stroke="#4a90d9" stroke-width="1"/>
+  <line x1="428" y1="209" x2="440" y2="209" stroke="#4a90d9" stroke-width="0.8"/>
+  <line x1="428" y1="213" x2="438" y2="213" stroke="#4a90d9" stroke-width="0.8"/>
+</svg>
