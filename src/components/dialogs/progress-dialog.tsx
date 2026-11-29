@@ -15,7 +15,7 @@ function statusLabel(status: DownloadStatus): string {
     case "probing":
       return "Connecting...";
     case "downloading":
-      return "Downloading...";
+      return "Receiving data...";
     case "paused":
       return "Paused";
     case "stopped":
@@ -52,6 +52,7 @@ export function ProgressDialog({ download, onClose }: ProgressDialogProps) {
         : 0;
 
   const roundedPercent = Math.round(percent);
+  const formattedPercent = percent.toFixed(2);
   const etaText = formatEta(download.etaSeconds);
 
   async function handleCancelClick() {
@@ -64,55 +65,53 @@ export function ProgressDialog({ download, onClose }: ProgressDialogProps) {
       title={
         download.totalBytes
           ? `${roundedPercent}% ${download.fileName}`
-          : "Download Progress"
+          : download.fileName
       }
-      width={520}
+      width={540}
       onClose={onClose}
       onMinimize={onClose}
     >
       <div className="progress-dialog-body">
-        <div className="progress-file-row">
-          <span className="progress-label">File name:</span>
-          <span className="progress-filename" title={download.savePath}>
-            {download.fileName}
-          </span>
+        <div className="progress-tabs">
+          <div className="progress-tab progress-tab--active">Download status</div>
         </div>
 
-        <div className="progress-stats-grid">
-          <span className="progress-label">File size:</span>
-          <span>{formatBytes(download.totalBytes)}</span>
-          <span className="progress-label">Downloaded:</span>
-          <span>
-            {formatBytes(download.downloadedBytes)}
-            {download.totalBytes ? ` (${roundedPercent}%)` : ""}
-          </span>
+        <div className="progress-status-panel">
+          <div className="progress-url" title={download.url}>
+            {download.url}
+          </div>
 
-          <span className="progress-label">Transfer rate:</span>
-          <span>{formatSpeed(download.speedBps)}</span>
-          <span className="progress-label">Time left:</span>
-          <span>{etaText || "--"}</span>
-
-          <span className="progress-label">Status:</span>
-          <span className={download.status === "failed" ? "idm-text-error" : ""}>
-            {statusLabel(download.status)}
-          </span>
-          <span className="progress-label">Resume is possible:</span>
-          <span className={download.resumable ? "idm-text-yes" : "idm-text-no"}>
-            {download.resumable ? "Yes" : "No"}
-          </span>
-        </div>
-
-        <div className="progress-bar-row">
-          <span className="progress-label">Progress:</span>
-          <div className="progress-bar-wrap">
-            <ProgressBar
-              percent={percent}
-              label={
-                download.totalBytes
-                  ? `${roundedPercent}%`
-                  : formatBytes(download.downloadedBytes)
+          <div className="progress-stats-grid">
+            <span className="progress-label">Status</span>
+            <span
+              className={
+                download.status === "failed"
+                  ? "idm-text-error"
+                  : isActive
+                    ? "progress-status-active"
+                    : ""
               }
-            />
+            >
+              {statusLabel(download.status)}
+            </span>
+
+            <span className="progress-label">File size</span>
+            <span>{formatBytes(download.totalBytes)}</span>
+
+            <span className="progress-label">Downloaded</span>
+            <span>
+              {formatBytes(download.downloadedBytes)}
+              {download.totalBytes ? ` ( ${formattedPercent} % )` : ""}
+            </span>
+
+            <span className="progress-label">Transfer rate</span>
+            <span>{formatSpeed(download.speedBps)}</span>
+
+            <span className="progress-label">Time left</span>
+            <span>{etaText || "--"}</span>
+
+            <span className="progress-label">Resume capability</span>
+            <span>{download.resumable ? "Yes" : "No"}</span>
           </div>
         </div>
 
@@ -120,8 +119,41 @@ export function ProgressDialog({ download, onClose }: ProgressDialogProps) {
           <div className="idm-inline-error">{download.errorMessage}</div>
         )}
 
+        <div className="progress-bar-wrap">
+          <ProgressBar percent={percent} />
+        </div>
+
+        <div className="progress-actions-row">
+          <Button
+            onClick={() => setShowDetails((v) => !v)}
+            className="progress-details-btn"
+          >
+            {showDetails ? "<< Hide details" : "Show details >>"}
+          </Button>
+          <div className="progress-actions-right">
+            <Button
+              onClick={() => {
+                void togglePauseResume();
+              }}
+              disabled={isBusy || download.status === "completed"}
+              className="progress-action-btn"
+            >
+              {isActive ? "Pause" : "Resume"}
+            </Button>
+            <Button
+              onClick={() => {
+                void handleCancelClick();
+              }}
+              disabled={isBusy}
+              className="progress-action-btn"
+            >
+              Cancel
+            </Button>
+          </div>
+        </div>
+
         <div className="progress-section-title">
-          Start position and progress of each connection
+          Start positions and download progress by connections
         </div>
 
         <SegmentChart
@@ -135,8 +167,8 @@ export function ProgressDialog({ download, onClose }: ProgressDialogProps) {
             <table className="connections-table">
               <thead>
                 <tr>
-                  <th style={{ width: 32 }}>#</th>
-                  <th style={{ width: 110 }}>Downloaded</th>
+                  <th style={{ width: 32 }}>N.</th>
+                  <th style={{ width: 96 }}>Downloaded</th>
                   <th>Info</th>
                 </tr>
               </thead>
@@ -160,36 +192,6 @@ export function ProgressDialog({ download, onClose }: ProgressDialogProps) {
             </table>
           </div>
         )}
-
-        <div className="progress-footer">
-          <div className="progress-footer-buttons">
-            <Button
-              onClick={() => {
-                void togglePauseResume();
-              }}
-              disabled={isBusy || download.status === "completed"}
-              className="progress-footer-btn"
-            >
-              {isActive ? "Pause" : "Resume"}
-            </Button>
-            <Button
-              onClick={() => {
-                void handleCancelClick();
-              }}
-              disabled={isBusy}
-              className="progress-footer-btn"
-            >
-              Cancel
-            </Button>
-          </div>
-          <button
-            type="button"
-            className="idm-link-btn"
-            onClick={() => setShowDetails((v) => !v)}
-          >
-            {showDetails ? "<< Hide details" : "Show details >>"}
-          </button>
-        </div>
       </div>
     </Dialog>
   );
