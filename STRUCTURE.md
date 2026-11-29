@@ -91,7 +91,8 @@ idm-linux/
         │   ├── worker.rs
         │   ├── writer.rs
         │   ├── resume.rs
-        │   └── assemble.rs
+        │   ├── assemble.rs
+        │   └── ytdlp.rs
         ├── state.rs
         ├── state/
         │   ├── app_state.rs

@@ -10,6 +10,7 @@ use uuid::Uuid;
 use crate::engine::probe::{build_probe_info, probe_remote};
 use crate::engine::resume::cleanup_sidecars;
 use crate::engine::validation::{sanitize_filename, validate_http_url, validate_save_path};
+use crate::engine::ytdlp::{is_youtube_url, probe_youtube};
 use crate::engine::{emit_status, spawn_download_task};
 use crate::error::{AppError, AppResult};
 use crate::model::{
@@ -42,7 +43,11 @@ pub async fn probe_url(
     auth: Option<AuthCredentials>,
     state: State<'_, Arc<AppState>>,
 ) -> AppResult<ProbeInfo> {
-    let outcome = probe_remote(&state.client, &url, auth.as_ref()).await?;
+    let outcome = if is_youtube_url(&url) {
+        probe_youtube(&url).await?
+    } else {
+        probe_remote(&state.client, &url, auth.as_ref()).await?
+    };
     let category = DownloadCategory::from_filename(&outcome.file_name);
     let remembered_dir = {
         let reg = state.registry.read().await;

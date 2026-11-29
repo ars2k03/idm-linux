@@ -8,5 +8,6 @@ pub mod task;
 pub mod validation;
 pub mod worker;
 pub mod writer;
+pub mod ytdlp;
 
 pub use task::{emit_status, spawn_download_task};

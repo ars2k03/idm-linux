@@ -19,6 +19,7 @@ use super::resume::{
 use super::runner::run_segments_with_progress;
 use super::segment::plan_segments;
 use super::writer::OffsetWriter;
+use super::ytdlp::{is_youtube_url, run_youtube_download};
 
 pub async fn spawn_download_task(app: AppHandle, state: Arc<AppState>, id: String) {
     let task = ActiveTask::new();
@@ -96,6 +97,10 @@ async fn execute_download(
     emit_status(app, state, id).await;
 
     let save_path = PathBuf::from(&save_path_str);
+    if is_youtube_url(&url) {
+        return run_youtube_download(app, state, id, &url, &save_path, task).await;
+    }
+
     let mut allow_restart = true;
 
     loop {

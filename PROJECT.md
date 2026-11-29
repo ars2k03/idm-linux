@@ -11,6 +11,7 @@ The core job is one thing: **given a link, download the file as fast as practica
 - IDM-style UI (reference: `public/idm-*.svg`)
 - Paste / add URL → choose save path → start download
 - Multi-connection download (when the server supports `Range`) for highest practical speed
+- YouTube video URL support (`yt-dlp` + `ffmpeg` merge)
 - Pause / resume / stop / delete
 - Progress, speed, and time left
 - Open file / Open folder when finished
