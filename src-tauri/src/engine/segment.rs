@@ -1,6 +1,6 @@
 use crate::model::{SegmentState, SegmentStatus};
 
-pub const MAX_CONNECTIONS: usize = 8;
+pub const MAX_CONNECTIONS: usize = 16;
 pub const MIN_SEGMENT_SIZE: u64 = 256 * 1024;
 
 pub fn plan_segments(total_bytes: Option<u64>, resumable: bool) -> Vec<SegmentState> {

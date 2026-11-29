@@ -63,6 +63,8 @@ impl AppState {
         let client = reqwest::Client::builder()
             .user_agent("IDM-Linux/0.1")
             .connect_timeout(Duration::from_secs(20))
+            .tcp_nodelay(true)
+            .pool_max_idle_per_host(32)
             .redirect(reqwest::redirect::Policy::limited(10))
             .build()
             .map_err(|e| crate::error::AppError::Internal(e.to_string()))?;

@@ -13,6 +13,7 @@ use crate::model::{AuthCredentials, SegmentState, SegmentStatus};
 use super::writer::OffsetWriter;
 
 const MAX_RETRIES: usize = 5;
+const WRITE_BATCH_BYTES: usize = 256 * 1024;
 
 pub struct SegmentTracker {
     pub index: usize,
@@ -194,16 +195,32 @@ async fn execute_attempt(
     }
 
     let mut write_offset = tracker.start.saturating_add(tracker.downloaded.load(Ordering::Relaxed));
+    let mut buffer = Vec::with_capacity(WRITE_BATCH_BYTES);
 
     loop {
         if let Some(expected) = tracker.expected_len() {
-            if tracker.downloaded.load(Ordering::Relaxed) >= expected {
+            if tracker.downloaded.load(Ordering::Relaxed).saturating_add(buffer.len() as u64) >= expected {
+                if !buffer.is_empty() {
+                    let len = buffer.len() as u64;
+                    let data = Bytes::from(std::mem::take(&mut buffer));
+                    writer.write_at(write_offset, data).await?;
+                    tracker.downloaded.fetch_add(len, Ordering::Relaxed);
+                }
                 return Ok(());
             }
         }
 
         let next_chunk = tokio::select! {
-            _ = token.cancelled() => return Err(AppError::Cancelled),
+            _ = token.cancelled() => {
+                if !buffer.is_empty() {
+                    let len = buffer.len() as u64;
+                    let data = Bytes::from(std::mem::take(&mut buffer));
+                    if writer.write_at(write_offset, data).await.is_ok() {
+                        tracker.downloaded.fetch_add(len, Ordering::Relaxed);
+                    }
+                }
+                return Err(AppError::Cancelled);
+            }
             chunk = response.chunk() => chunk.map_err(|e| AppError::Network(e.to_string()))?,
         };
 
@@ -216,7 +233,8 @@ async fn execute_attempt(
         }
 
         let chunk: Bytes = if tracker.end != u64::MAX {
-            let remaining = tracker.end.saturating_sub(write_offset).saturating_add(1);
+            let buffered_end = write_offset.saturating_add(buffer.len() as u64);
+            let remaining = tracker.end.saturating_sub(buffered_end).saturating_add(1);
             let take = (bytes.len() as u64).min(remaining) as usize;
             bytes.slice(..take)
         } else {
@@ -224,11 +242,22 @@ async fn execute_attempt(
         };
 
         if !chunk.is_empty() {
-            let written = chunk.len() as u64;
-            writer.write_at(write_offset, chunk).await?;
-            write_offset = write_offset.saturating_add(written);
-            tracker.downloaded.fetch_add(written, Ordering::Relaxed);
+            buffer.extend_from_slice(&chunk);
+            if buffer.len() >= WRITE_BATCH_BYTES {
+                let len = buffer.len() as u64;
+                let data = Bytes::from(std::mem::replace(&mut buffer, Vec::with_capacity(WRITE_BATCH_BYTES)));
+                writer.write_at(write_offset, data).await?;
+                write_offset = write_offset.saturating_add(len);
+                tracker.downloaded.fetch_add(len, Ordering::Relaxed);
+            }
         }
+    }
+
+    if !buffer.is_empty() {
+        let len = buffer.len() as u64;
+        let data = Bytes::from(std::mem::take(&mut buffer));
+        writer.write_at(write_offset, data).await?;
+        tracker.downloaded.fetch_add(len, Ordering::Relaxed);
     }
 
     if let Some(expected) = tracker.expected_len() {
