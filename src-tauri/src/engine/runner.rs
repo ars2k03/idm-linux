@@ -12,7 +12,7 @@ use crate::model::{AuthCredentials, DownloadProgressEvent, DownloadStatus, Segme
 use crate::state::AppState;
 
 use super::probe::ProbeOutcome;
-use super::resume::{ResumeMeta, save_meta};
+use super::resume::{ResumeMeta, save_meta, save_meta_checkpoint};
 use super::worker::{SegmentTaskConfig, SegmentTracker, run_segment};
 use super::writer::OffsetWriter;
 
@@ -57,8 +57,12 @@ pub async fn run_segments_with_progress(
         ));
     }
 
-    let mut tick = tokio::time::interval(Duration::from_millis(200));
-    let mut last_sample_bytes: u64 = trackers.iter().map(|t| t.downloaded.load(Ordering::Relaxed)).sum();
+    let mut tick = tokio::time::interval(Duration::from_millis(250));
+    tick.set_missed_tick_behavior(tokio::time::MissedTickBehavior::Skip);
+    let mut last_sample_bytes: u64 = trackers
+        .iter()
+        .map(|t| t.received.load(Ordering::Relaxed))
+        .sum();
     let mut last_sample_time = Instant::now();
     let mut ema_speed: f64 = 0.0;
     let mut tick_count: u64 = 0;
@@ -72,7 +76,7 @@ pub async fn run_segments_with_progress(
                 let now = Instant::now();
                 let current_bytes: u64 = trackers
                     .iter()
-                    .map(|t| t.downloaded.load(Ordering::Relaxed))
+                    .map(|t| t.received.load(Ordering::Relaxed))
                     .sum();
                 let dt = now.duration_since(last_sample_time).as_secs_f64().max(0.05);
                 let delta = current_bytes.saturating_sub(last_sample_bytes) as f64;
@@ -80,7 +84,7 @@ pub async fn run_segments_with_progress(
                 ema_speed = if ema_speed == 0.0 {
                     instant_speed
                 } else {
-                    0.35 * instant_speed + 0.65 * ema_speed
+                    0.55 * instant_speed + 0.45 * ema_speed
                 };
                 last_sample_bytes = current_bytes;
                 last_sample_time = now;
@@ -123,7 +127,13 @@ pub async fn run_segments_with_progress(
                     },
                 );
 
-                if tick_count % 5 == 0 {
+                if tick_count % 20 == 0 {
+                    let mut flushed_segments = seg_snapshots;
+                    for seg in &mut flushed_segments {
+                        if let Some(tracker) = trackers.iter().find(|t| t.index == seg.index) {
+                            seg.downloaded = tracker.downloaded.load(Ordering::Relaxed);
+                        }
+                    }
                     let meta = ResumeMeta {
                         url: probe.url.clone(),
                         final_url: probe.final_url.clone(),
@@ -131,9 +141,12 @@ pub async fn run_segments_with_progress(
                         resumable: probe.resumable,
                         etag: probe.etag.clone(),
                         last_modified: probe.last_modified.clone(),
-                        segments: seg_snapshots,
+                        segments: flushed_segments,
                     };
-                    let _ = save_meta(save_path, &meta).await;
+                    let save_path_buf = save_path.to_path_buf();
+                    tokio::spawn(async move {
+                        let _ = save_meta_checkpoint(&save_path_buf, &meta).await;
+                    });
                 }
             }
             joined = join_set.join_next() => {
@@ -159,7 +172,7 @@ pub async fn run_segments_with_progress(
 
     let mut final_segments = Vec::with_capacity(trackers.len());
     for t in &trackers {
-        final_segments.push(t.snapshot().await);
+        final_segments.push(t.flushed_snapshot().await);
     }
 
     let total_downloaded: u64 = final_segments.iter().map(|s| s.downloaded).sum();

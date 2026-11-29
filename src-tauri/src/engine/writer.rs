@@ -1,14 +1,36 @@
 use std::fs::{File, OpenOptions};
 use std::path::Path;
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::thread;
 
 use bytes::Bytes;
+use tokio::sync::{mpsc, oneshot};
 
 use crate::error::{AppError, AppResult};
 
+const WRITE_QUEUE_CAPACITY: usize = 64;
+
+enum WriteCmd {
+    Write {
+        offset: u64,
+        data: Bytes,
+        done: oneshot::Sender<std::io::Result<()>>,
+    },
+    Sync {
+        done: oneshot::Sender<std::io::Result<()>>,
+    },
+    Shutdown,
+}
+
+struct WriterInner {
+    tx: mpsc::Sender<WriteCmd>,
+    failed: Arc<AtomicBool>,
+}
+
 #[derive(Clone)]
 pub struct OffsetWriter {
-    file: Arc<File>,
+    inner: Arc<WriterInner>,
 }
 
 impl OffsetWriter {
@@ -31,8 +53,17 @@ impl OffsetWriter {
             }
         }
 
+        let (tx, rx) = mpsc::channel(WRITE_QUEUE_CAPACITY);
+        let failed = Arc::new(AtomicBool::new(false));
+        let failed_thread = Arc::clone(&failed);
+
+        thread::Builder::new()
+            .name("idm-disk-writer".into())
+            .spawn(move || writer_loop(file, rx, failed_thread))
+            .map_err(|e| AppError::Internal(e.to_string()))?;
+
         Ok(Self {
-            file: Arc::new(file),
+            inner: Arc::new(WriterInner { tx, failed }),
         })
     }
 
@@ -40,19 +71,95 @@ impl OffsetWriter {
         if data.is_empty() {
             return Ok(());
         }
-        let file = Arc::clone(&self.file);
-        tokio::task::spawn_blocking(move || write_all_at_platform(&file, &data, offset))
+        if self.inner.failed.load(Ordering::Acquire) {
+            return Err(AppError::Io(std::io::Error::other(
+                "disk writer previously failed",
+            )));
+        }
+
+        let (done_tx, done_rx) = oneshot::channel();
+        self.inner
+            .tx
+            .send(WriteCmd::Write {
+                offset,
+                data,
+                done: done_tx,
+            })
             .await
-            .map_err(|e| AppError::Internal(e.to_string()))??;
+            .map_err(|_| {
+                self.inner.failed.store(true, Ordering::Release);
+                AppError::Internal("disk writer stopped".to_string())
+            })?;
+
+        done_rx
+            .await
+            .map_err(|_| {
+                self.inner.failed.store(true, Ordering::Release);
+                AppError::Internal("disk writer dropped write ack".to_string())
+            })?
+            .map_err(|e| {
+                self.inner.failed.store(true, Ordering::Release);
+                AppError::Io(e)
+            })?;
         Ok(())
     }
 
     pub async fn sync(&self) -> AppResult<()> {
-        let file = Arc::clone(&self.file);
-        tokio::task::spawn_blocking(move || file.sync_all())
+        if self.inner.failed.load(Ordering::Acquire) {
+            return Err(AppError::Io(std::io::Error::other(
+                "disk writer previously failed",
+            )));
+        }
+
+        let (done_tx, done_rx) = oneshot::channel();
+        self.inner
+            .tx
+            .send(WriteCmd::Sync { done: done_tx })
             .await
-            .map_err(|e| AppError::Internal(e.to_string()))??;
+            .map_err(|_| {
+                self.inner.failed.store(true, Ordering::Release);
+                AppError::Internal("disk writer stopped".to_string())
+            })?;
+
+        done_rx
+            .await
+            .map_err(|_| {
+                self.inner.failed.store(true, Ordering::Release);
+                AppError::Internal("disk writer dropped sync ack".to_string())
+            })?
+            .map_err(|e| {
+                self.inner.failed.store(true, Ordering::Release);
+                AppError::Io(e)
+            })?;
         Ok(())
+    }
+}
+
+impl Drop for WriterInner {
+    fn drop(&mut self) {
+        let _ = self.tx.try_send(WriteCmd::Shutdown);
+    }
+}
+
+fn writer_loop(file: File, mut rx: mpsc::Receiver<WriteCmd>, failed: Arc<AtomicBool>) {
+    while let Some(cmd) = rx.blocking_recv() {
+        match cmd {
+            WriteCmd::Write { offset, data, done } => {
+                let result = write_all_at_platform(&file, &data, offset);
+                if result.is_err() {
+                    failed.store(true, Ordering::Release);
+                }
+                let _ = done.send(result);
+            }
+            WriteCmd::Sync { done } => {
+                let result = file.sync_data();
+                if result.is_err() {
+                    failed.store(true, Ordering::Release);
+                }
+                let _ = done.send(result);
+            }
+            WriteCmd::Shutdown => break,
+        }
     }
 }
 

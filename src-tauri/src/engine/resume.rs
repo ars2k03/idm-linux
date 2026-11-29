@@ -37,6 +37,14 @@ fn append_suffix(path: &Path, suffix: &str) -> PathBuf {
 }
 
 pub async fn save_meta(save_path: &Path, meta: &ResumeMeta) -> AppResult<()> {
+    save_meta_with_sync(save_path, meta, true).await
+}
+
+pub async fn save_meta_checkpoint(save_path: &Path, meta: &ResumeMeta) -> AppResult<()> {
+    save_meta_with_sync(save_path, meta, false).await
+}
+
+async fn save_meta_with_sync(save_path: &Path, meta: &ResumeMeta, sync: bool) -> AppResult<()> {
     let meta_path = meta_path_for(save_path);
     if let Some(parent) = meta_path.parent() {
         fs::create_dir_all(parent).await?;
@@ -45,7 +53,9 @@ pub async fn save_meta(save_path: &Path, meta: &ResumeMeta) -> AppResult<()> {
     let bytes = serde_json::to_vec(meta)?;
     let mut file = fs::File::create(&tmp_path).await?;
     file.write_all(&bytes).await?;
-    file.sync_all().await?;
+    if sync {
+        file.sync_all().await?;
+    }
     drop(file);
     fs::rename(&tmp_path, &meta_path).await?;
     Ok(())

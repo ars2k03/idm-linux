@@ -13,13 +13,14 @@ use crate::model::{AuthCredentials, SegmentState, SegmentStatus};
 use super::writer::OffsetWriter;
 
 const MAX_RETRIES: usize = 5;
-const WRITE_BATCH_BYTES: usize = 256 * 1024;
+const WRITE_BATCH_BYTES: usize = 128 * 1024;
 
 pub struct SegmentTracker {
     pub index: usize,
     pub start: u64,
     pub end: u64,
     pub downloaded: AtomicU64,
+    pub received: AtomicU64,
     status: Mutex<(SegmentStatus, String)>,
 }
 
@@ -30,6 +31,7 @@ impl SegmentTracker {
             start: state.start,
             end: state.end,
             downloaded: AtomicU64::new(state.downloaded),
+            received: AtomicU64::new(state.downloaded),
             status: Mutex::new((state.status, state.info.clone())),
         }
     }
@@ -45,10 +47,16 @@ impl SegmentTracker {
             index: self.index,
             start: self.start,
             end: self.end,
-            downloaded: self.downloaded.load(Ordering::Relaxed),
+            downloaded: self.received.load(Ordering::Relaxed),
             status: guard.0,
             info: guard.1.clone(),
         }
+    }
+
+    pub async fn flushed_snapshot(&self) -> SegmentState {
+        let mut state = self.snapshot().await;
+        state.downloaded = self.downloaded.load(Ordering::Relaxed);
+        state
     }
 
     pub fn expected_len(&self) -> Option<u64> {
@@ -137,9 +145,11 @@ async fn execute_attempt(
 ) -> AppResult<()> {
     if !cfg.resumable {
         tracker.downloaded.store(0, Ordering::Relaxed);
+        tracker.received.store(0, Ordering::Relaxed);
     }
 
     let done = tracker.downloaded.load(Ordering::Relaxed);
+    tracker.received.store(done, Ordering::Relaxed);
     if let Some(expected) = tracker.expected_len() {
         if done >= expected {
             return Ok(());
@@ -176,6 +186,7 @@ async fn execute_attempt(
                 return Err(AppError::RemoteChanged);
             }
             tracker.downloaded.store(0, Ordering::Relaxed);
+            tracker.received.store(0, Ordering::Relaxed);
         } else if status == reqwest::StatusCode::RANGE_NOT_SATISFIABLE {
             if let Some(expected) = tracker.expected_len() {
                 if tracker.downloaded.load(Ordering::Relaxed) >= expected {
@@ -242,10 +253,16 @@ async fn execute_attempt(
         };
 
         if !chunk.is_empty() {
+            tracker
+                .received
+                .fetch_add(chunk.len() as u64, Ordering::Relaxed);
             buffer.extend_from_slice(&chunk);
             if buffer.len() >= WRITE_BATCH_BYTES {
                 let len = buffer.len() as u64;
-                let data = Bytes::from(std::mem::replace(&mut buffer, Vec::with_capacity(WRITE_BATCH_BYTES)));
+                let data = Bytes::from(std::mem::replace(
+                    &mut buffer,
+                    Vec::with_capacity(WRITE_BATCH_BYTES),
+                ));
                 writer.write_at(write_offset, data).await?;
                 write_offset = write_offset.saturating_add(len);
                 tracker.downloaded.fetch_add(len, Ordering::Relaxed);
