@@ -1,6 +1,6 @@
 [package]
 name = "idm-linux"
-version = "0.1.0"
+version = "0.2.0"
 description = "Internet Download Manager for Linux"
 authors = ["ars2k03"]
 edition = "2024"
